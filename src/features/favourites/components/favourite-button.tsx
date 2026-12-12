@@ -69,9 +69,9 @@ export function FavouriteButton({
         styles.floatingContainer,
         {
           backgroundColor: isFav
-            ? 'rgba(229, 72, 77, 0.18)'
-            : 'rgba(0, 0, 0, 0.45)',
-          borderColor: isFav ? '#E5484D' : 'rgba(255, 255, 255, 0.25)',
+            ? 'rgba(18, 30, 50, 0.95)'
+            : 'rgba(8, 15, 30, 0.85)',
+          borderColor: isFav ? '#FF8B9B' : 'rgba(255, 255, 255, 0.25)',
         },
         pressed && styles.pressed,
         style,
@@ -83,9 +83,9 @@ export function FavouriteButton({
         styles.topBarContainer,
         {
           backgroundColor: isFav
-            ? 'rgba(229, 72, 77, 0.18)'
+            ? 'rgba(18, 30, 50, 0.95)'
             : theme.backgroundElement,
-          borderColor: isFav ? '#E5484D' : 'transparent',
+          borderColor: isFav ? '#FF8B9B' : 'transparent',
         },
         pressed && styles.pressed,
         style,
@@ -163,6 +163,5 @@ const styles = StyleSheet.create({
   },
   pressed: {
     opacity: 0.75,
-    transform: [{ scale: 0.92 }],
   },
 });
