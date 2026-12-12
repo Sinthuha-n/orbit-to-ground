@@ -7,32 +7,21 @@ import '@/global.css';
 
 import { Platform } from 'react-native';
 
-export const Colors = {
-  light: {
-    text: '#000000',
-    background: '#ffffff',
-    backgroundElement: '#F0F0F3',
-    backgroundSelected: '#E0E1E6',
-    textSecondary: '#60646C',
-    accent: '#208AEF',
-    accentSoft: 'rgba(32, 138, 239, 0.12)',
-    danger: '#E5484D',
-    dangerSoft: 'rgba(229, 72, 77, 0.12)',
-    borderSubtle: 'rgba(128, 128, 128, 0.2)',
-  },
-  dark: {
-    text: '#ffffff',
-    background: '#000000',
-    backgroundElement: '#212225',
-    backgroundSelected: '#2E3135',
-    textSecondary: '#B0B4BA',
-    accent: '#208AEF',
-    accentSoft: 'rgba(32, 138, 239, 0.18)',
-    danger: '#E5484D',
-    dangerSoft: 'rgba(229, 72, 77, 0.18)',
-    borderSubtle: 'rgba(128, 128, 128, 0.25)',
-  },
+// The product uses one intentional cosmic palette in either device appearance.
+const cosmic = {
+  text: '#EEF4FF',
+  background: '#080F1E',
+  backgroundElement: '#121E32',
+  backgroundSelected: '#1B2D47',
+  textSecondary: '#A9B9D0',
+  accent: '#70D7F4',
+  accentSoft: 'rgba(112, 215, 244, 0.12)',
+  danger: '#FF8B9B',
+  dangerSoft: 'rgba(255, 139, 155, 0.12)',
+  borderSubtle: 'rgba(151, 181, 222, 0.18)',
 } as const;
+
+export const Colors = { light: cosmic, dark: cosmic } as const;
 
 export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;
 
@@ -71,6 +60,6 @@ export const Spacing = {
   six: 64,
 } as const;
 
-export const BottomTabInset = Platform.select({ ios: 50, android: 80 }) ?? 0;
+export const BottomTabInset = Platform.select({ ios: 50, android: 80 }) ?? 88;
 export const MaxContentWidth = 800;
 export const MinTouchTarget = Platform.select({ ios: 44, android: 48, default: 44 });

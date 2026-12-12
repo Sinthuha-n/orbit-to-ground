@@ -1,3 +1,5 @@
+import { Entrance, FadeContent, FocusInput as TextInput, SpringPressable as Pressable } from '@/components/space-ui';
+import { useReducedMotion } from 'react-native-reanimated';
 import Feather from '@expo/vector-icons/Feather';
 import { Image } from 'expo-image';
 import * as ImagePicker from 'expo-image-picker';
@@ -6,9 +8,7 @@ import React, { useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
-  Pressable,
   StyleSheet,
-  TextInput,
   View,
 } from 'react-native';
 
@@ -41,6 +41,7 @@ export function GroundJournalEditor({
   dateCreated,
 }: GroundJournalEditorProps) {
   const theme = useTheme();
+  const reduced = useReducedMotion();
   const { user } = useAuthSession();
   const { isFavourite, getFavourite, toggleFavourite, saveJournalEntry } =
     useFavourites();
@@ -95,6 +96,7 @@ export function GroundJournalEditor({
       setSaveError(null);
       const { status } = await ImagePicker.requestCameraPermissionsAsync();
       if (status !== 'granted') {
+        setSaveError('Camera access is off. Enable it in device settings, or choose a photo from your gallery.');
         Alert.alert(
           'Camera Permission Required',
           'Orbit to Ground needs access to your camera to capture ground comparison photos. You can enable it in device settings.',
@@ -128,6 +130,7 @@ export function GroundJournalEditor({
       setSaveError(null);
       const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
       if (status !== 'granted') {
+        setSaveError('Photo library access is off. Enable it in device settings to attach a ground photo.');
         Alert.alert(
           'Photo Library Permission Required',
           'Orbit to Ground needs access to your photo library to select ground landscape photos.',
@@ -239,12 +242,12 @@ export function GroundJournalEditor({
   // 1. Not favourited state: Show invitation to favourite first
   if (!isFav) {
     return (
-      <ThemedView type="backgroundElement" style={styles.container}>
+      <Entrance><ThemedView type="backgroundElement" style={styles.container}>
         <View style={styles.headerRow}>
           <View style={styles.titleBadge}>
             <Feather name="map-pin" size={14} color={theme.text} />
             <ThemedText type="smallBold" style={styles.headerTitle}>
-              From Ground • Field Journal
+              Your ground journal
             </ThemedText>
           </View>
         </View>
@@ -258,34 +261,34 @@ export function GroundJournalEditor({
           onPress={handleAddToFavourites}
           style={({ pressed }) => [
             styles.primaryButton,
-            { backgroundColor: '#E5484D' },
+            { backgroundColor: theme.accent },
             pressed && styles.buttonPressed,
           ]}
           accessibilityRole="button"
           accessibilityLabel="Add this observation to favourites to unlock field journal">
-          <Feather name="heart" size={16} color="#FFFFFF" />
+          <Feather name="heart" size={16} color={theme.background} />
           <ThemedText style={styles.primaryButtonText}>
-            Add to Favourites to Start Journal
+            Save observation & start journal
           </ThemedText>
         </Pressable>
-      </ThemedView>
+      </ThemedView></Entrance>
     );
   }
 
   // 2. Favourited state: Full Field Journal Editor
   return (
-    <ThemedView type="backgroundElement" style={styles.container}>
+    <Entrance><ThemedView type="backgroundElement" style={styles.container}>
       {/* Header */}
       <View style={styles.headerRow}>
         <View style={styles.titleBadge}>
-          <Feather name="camera" size={15} color="#208AEF" />
+          <Feather name="camera" size={15} color="#70D7F4" />
           <ThemedText type="smallBold" style={styles.headerTitle}>
-            From Ground • Personal Journal
+            Your ground journal
           </ThemedText>
         </View>
         {hasAnyJournal ? (
           <View style={[styles.savedTag, { backgroundColor: 'rgba(32, 138, 239, 0.12)' }]}>
-            <Feather name="check-circle" size={12} color="#208AEF" />
+            <Feather name="check-circle" size={12} color="#70D7F4" />
             <ThemedText type="code" style={styles.savedTagText}>
               Recorded
             </ThemedText>
@@ -300,30 +303,30 @@ export function GroundJournalEditor({
 
       {/* Error banner with retry */}
       {saveError ? (
-        <View style={styles.errorBanner}>
-          <Feather name="alert-circle" size={16} color="#E5484D" />
+        <FadeContent accessibilityRole="alert" accessibilityLiveRegion="polite" style={styles.errorBanner}>
+          <Feather name="alert-circle" size={16} color="#FF8B9B" />
           <ThemedText style={styles.errorBannerText}>{saveError}</ThemedText>
-        </View>
+        </FadeContent>
       ) : null}
 
       {/* Ground Photo Section */}
       <View style={styles.photoSection}>
         <ThemedText type="smallBold" style={styles.subHeading}>
-          Ground Landscape Photo
+          01 / Ground perspective
         </ThemedText>
 
         {isProcessingPhoto ? (
           <View style={[styles.photoLoadingBox, { backgroundColor: theme.backgroundSelected }]}>
-            <ActivityIndicator size="small" color="#208AEF" />
+            <ActivityIndicator size="small" color="#70D7F4" />
             <ThemedText type="small" themeColor="textSecondary">
-              Processing persistent ground photo...
+              Saving your ground photo…
             </ThemedText>
           </View>
         ) : currentPhotoUri ? (
-          <View style={styles.photoContainer}>
+          <FadeContent key={currentPhotoUri} style={styles.photoContainer}>
             {photoError ? (
               <View style={[styles.photoLoadingBox, { backgroundColor: theme.backgroundSelected }]}>
-                <Feather name="alert-triangle" size={28} color="#E5484D" />
+                <Feather name="alert-triangle" size={28} color="#FF8B9B" />
                 <ThemedText type="small" themeColor="textSecondary">
                   Ground photo could not be loaded from storage.
                 </ThemedText>
@@ -333,7 +336,7 @@ export function GroundJournalEditor({
                 source={{ uri: currentPhotoUri }}
                 style={styles.groundImage}
                 contentFit="cover"
-                transition={200}
+                transition={reduced ? 0 : 220}
                 onError={() => setPhotoError(true)}
                 accessibilityLabel="Ground comparison photo taken by user"
               />
@@ -374,25 +377,25 @@ export function GroundJournalEditor({
                 ]}
                 accessibilityRole="button"
                 accessibilityLabel="Remove ground photo">
-                <Feather name="trash-2" size={14} color="#E5484D" />
-                <ThemedText style={[styles.photoActionText, { color: '#E5484D' }]}>
+                <Feather name="trash-2" size={14} color="#FF8B9B" />
+                <ThemedText style={[styles.photoActionText, { color: '#FF8B9B' }]}>
                   Remove
                 </ThemedText>
               </Pressable>
             </View>
-          </View>
+          </FadeContent>
         ) : (
           <View style={[styles.emptyPhotoBox, { backgroundColor: theme.backgroundSelected }]}>
             <Feather name="image" size={32} color={theme.textSecondary} />
             <ThemedText type="small" themeColor="textSecondary" style={styles.emptyPhotoText}>
-              No ground photo attached yet
+              A different view. Your perspective.
             </ThemedText>
             <View style={styles.photoButtonGroup}>
               <Pressable
                 onPress={handleTakePhoto}
                 style={({ pressed }) => [
                   styles.secondaryButton,
-                  { backgroundColor: theme.text },
+                  { backgroundColor: theme.accent },
                   pressed && styles.buttonPressed,
                 ]}
                 accessibilityRole="button"
@@ -426,7 +429,7 @@ export function GroundJournalEditor({
       <View style={styles.noteSection}>
         <View style={styles.noteHeaderRow}>
           <ThemedText type="smallBold" style={styles.subHeading}>
-            Field Observations Note
+            02 / Field notes
           </ThemedText>
           <ThemedText
             type="code"
@@ -454,7 +457,7 @@ export function GroundJournalEditor({
                 {
                   color: theme.text,
                   backgroundColor: theme.backgroundSelected,
-                  borderColor: 'rgba(128, 128, 128, 0.2)',
+                  borderColor: 'rgba(151, 181, 222, 0.18)',
                 },
               ]}
               accessibilityLabel="Personal ground observations note input"
@@ -472,7 +475,7 @@ export function GroundJournalEditor({
                   ]}
                   accessibilityRole="button"
                   accessibilityLabel="Clear note">
-                  <Feather name="x" size={14} color="#E5484D" />
+                  <Feather name="x" size={14} color="#FF8B9B" />
                   <ThemedText style={styles.clearButtonText}>Clear</ThemedText>
                 </Pressable>
               ) : null}
@@ -497,7 +500,7 @@ export function GroundJournalEditor({
                 disabled={isSaving}
                 style={({ pressed }) => [
                   styles.saveNoteButton,
-                  { backgroundColor: theme.text },
+                  { backgroundColor: theme.accent },
                   pressed && styles.buttonPressed,
                 ]}
                 accessibilityRole="button"
@@ -548,8 +551,8 @@ export function GroundJournalEditor({
                   ]}
                   accessibilityRole="button"
                   accessibilityLabel="Delete saved note">
-                  <Feather name="trash-2" size={13} color="#E5484D" />
-                  <ThemedText style={[styles.noteEditText, { color: '#E5484D' }]}>
+                  <Feather name="trash-2" size={13} color="#FF8B9B" />
+                  <ThemedText style={[styles.noteEditText, { color: '#FF8B9B' }]}>
                     Clear
                   </ThemedText>
                 </Pressable>
@@ -558,7 +561,7 @@ export function GroundJournalEditor({
           </View>
         )}
       </View>
-    </ThemedView>
+    </ThemedView></Entrance>
   );
 }
 
@@ -569,9 +572,11 @@ const styles = StyleSheet.create({
     gap: Spacing.three,
     marginBottom: Spacing.four,
     borderWidth: StyleSheet.hairlineWidth,
-    borderColor: 'rgba(128, 128, 128, 0.2)',
+    borderColor: 'rgba(151, 181, 222, 0.18)',
   },
   headerRow: {
+    gap: 8,
+    flexWrap: 'wrap',
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
@@ -595,7 +600,7 @@ const styles = StyleSheet.create({
   },
   savedTagText: {
     fontSize: 11,
-    color: '#208AEF',
+    color: '#70D7F4',
     fontWeight: '700',
   },
   promptText: {
@@ -611,7 +616,7 @@ const styles = StyleSheet.create({
     borderRadius: Spacing.two,
   },
   errorBannerText: {
-    color: '#E5484D',
+    color: '#FF8B9B',
     fontSize: 12,
     flex: 1,
   },
@@ -627,13 +632,14 @@ const styles = StyleSheet.create({
     borderRadius: Spacing.three,
     overflow: 'hidden',
     borderWidth: StyleSheet.hairlineWidth,
-    borderColor: 'rgba(128, 128, 128, 0.2)',
+    borderColor: 'rgba(151, 181, 222, 0.18)',
   },
   groundImage: {
     width: '100%',
     aspectRatio: 16 / 10,
   },
   photoActionRow: {
+    flexWrap: 'wrap',
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'flex-end',
@@ -665,6 +671,7 @@ const styles = StyleSheet.create({
     borderColor: 'rgba(128, 128, 128, 0.3)',
   },
   emptyPhotoText: {
+    textAlign: 'center',
     fontSize: 13,
   },
   photoLoadingBox: {
@@ -675,6 +682,7 @@ const styles = StyleSheet.create({
     gap: Spacing.two,
   },
   photoButtonGroup: {
+    flexWrap: 'wrap',
     flexDirection: 'row',
     gap: Spacing.two,
     marginTop: Spacing.one,
@@ -687,11 +695,11 @@ const styles = StyleSheet.create({
     paddingVertical: Spacing.three,
     paddingHorizontal: Spacing.four,
     borderRadius: Spacing.five,
-    minHeight: 46,
+    minHeight: 48,
     marginTop: Spacing.one,
   },
   primaryButtonText: {
-    color: '#FFFFFF',
+    color: '#080F1E',
     fontWeight: '700',
     fontSize: 14,
   },
@@ -713,6 +721,7 @@ const styles = StyleSheet.create({
     marginTop: Spacing.two,
   },
   noteHeaderRow: {
+    flexWrap: 'wrap',
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
@@ -721,7 +730,7 @@ const styles = StyleSheet.create({
     fontSize: 11,
   },
   charCounterLimit: {
-    color: '#E5484D',
+    color: '#FF8B9B',
     fontWeight: '700',
   },
   editorBox: {
@@ -733,10 +742,11 @@ const styles = StyleSheet.create({
     padding: Spacing.three,
     fontSize: 14,
     lineHeight: 20,
-    minHeight: 90,
+    minHeight: 140,
     textAlignVertical: 'top',
   },
   noteActionsRow: {
+    flexWrap: 'wrap',
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'flex-end',
@@ -752,7 +762,7 @@ const styles = StyleSheet.create({
   },
   clearButtonText: {
     fontSize: 12,
-    color: '#E5484D',
+    color: '#FF8B9B',
     fontWeight: '600',
   },
   cancelEditButton: {
@@ -779,6 +789,8 @@ const styles = StyleSheet.create({
     fontSize: 13,
   },
   savedNoteCard: {
+    borderLeftWidth: 2,
+    borderLeftColor: '#70D7F4',
     padding: Spacing.three,
     borderRadius: Spacing.three,
     gap: Spacing.two,
@@ -788,6 +800,7 @@ const styles = StyleSheet.create({
     lineHeight: 21,
   },
   savedNoteFooter: {
+    flexWrap: 'wrap',
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
@@ -819,6 +832,5 @@ const styles = StyleSheet.create({
   },
   buttonPressed: {
     opacity: 0.75,
-    transform: [{ scale: 0.98 }],
   },
 });

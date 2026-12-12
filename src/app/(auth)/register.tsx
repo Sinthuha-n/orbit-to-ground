@@ -1,3 +1,4 @@
+import { Entrance, FadeContent, FocusInput as TextInput, OrbitArtwork, SpringPressable as Pressable } from '@/components/space-ui';
 import Feather from '@expo/vector-icons/Feather';
 import { router } from 'expo-router';
 import React, { useState } from 'react';
@@ -5,10 +6,8 @@ import {
   ActivityIndicator,
   KeyboardAvoidingView,
   Platform,
-  Pressable,
   ScrollView,
   StyleSheet,
-  TextInput,
   View,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -91,7 +90,7 @@ export default function RegisterScreen() {
           ]}
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}>
-          <View style={styles.container}>
+          <Entrance style={styles.container}>
             {/* Header */}
             <View style={styles.header}>
               <Pressable
@@ -107,19 +106,21 @@ export default function RegisterScreen() {
                 <ThemedText type="small">Sign In</ThemedText>
               </Pressable>
 
+              <OrbitArtwork compact={false} />
+              <ThemedText type="code" style={{ color: theme.accent, letterSpacing: 2 }}>BEGIN YOUR EXPLORATION</ThemedText>
               <ThemedText type="subtitle" style={styles.title}>
-                Create Account
+                Join the journey
               </ThemedText>
               <ThemedText type="small" themeColor="textSecondary" style={styles.subtitle}>
-                Simulate registration with DummyJSON
+                Your next perspective starts here.
               </ThemedText>
             </View>
 
             {/* General Error Banner */}
             {errors.general ? (
               <View style={[styles.errorBanner, { backgroundColor: 'rgba(229, 72, 77, 0.12)' }]}>
-                <Feather name="alert-circle" size={16} color="#E5484D" />
-                <ThemedText type="small" style={styles.errorBannerText}>
+                <Feather name="alert-circle" size={16} color="#FF8B9B" />
+                <ThemedText type="small" accessibilityRole="alert" accessibilityLiveRegion="polite" style={styles.errorBannerText}>
                   {errors.general}
                 </ThemedText>
               </View>
@@ -139,8 +140,8 @@ export default function RegisterScreen() {
                       {
                         backgroundColor: theme.backgroundElement,
                         borderColor: errors.firstName
-                          ? '#E5484D'
-                          : 'rgba(128, 128, 128, 0.25)',
+                          ? '#FF8B9B'
+                          : theme.borderSubtle,
                       },
                     ]}>
                     <TextInput
@@ -154,7 +155,7 @@ export default function RegisterScreen() {
                     />
                   </View>
                   {errors.firstName ? (
-                    <ThemedText type="small" style={styles.fieldError}>
+                    <ThemedText type="small" accessibilityLiveRegion="polite" style={styles.fieldError}>
                       {errors.firstName}
                     </ThemedText>
                   ) : null}
@@ -170,8 +171,8 @@ export default function RegisterScreen() {
                       {
                         backgroundColor: theme.backgroundElement,
                         borderColor: errors.lastName
-                          ? '#E5484D'
-                          : 'rgba(128, 128, 128, 0.25)',
+                          ? '#FF8B9B'
+                          : theme.borderSubtle,
                       },
                     ]}>
                     <TextInput
@@ -185,7 +186,7 @@ export default function RegisterScreen() {
                     />
                   </View>
                   {errors.lastName ? (
-                    <ThemedText type="small" style={styles.fieldError}>
+                    <ThemedText type="small" accessibilityLiveRegion="polite" style={styles.fieldError}>
                       {errors.lastName}
                     </ThemedText>
                   ) : null}
@@ -203,8 +204,8 @@ export default function RegisterScreen() {
                     {
                       backgroundColor: theme.backgroundElement,
                       borderColor: errors.email
-                        ? '#E5484D'
-                        : 'rgba(128, 128, 128, 0.25)',
+                        ? '#FF8B9B'
+                        : theme.borderSubtle,
                     },
                   ]}>
                   <Feather name="mail" size={18} color={theme.textSecondary} />
@@ -221,7 +222,7 @@ export default function RegisterScreen() {
                   />
                 </View>
                 {errors.email ? (
-                  <ThemedText type="small" style={styles.fieldError}>
+                  <ThemedText type="small" accessibilityLiveRegion="polite" style={styles.fieldError}>
                     {errors.email}
                   </ThemedText>
                 ) : null}
@@ -238,8 +239,8 @@ export default function RegisterScreen() {
                     {
                       backgroundColor: theme.backgroundElement,
                       borderColor: errors.username
-                        ? '#E5484D'
-                        : 'rgba(128, 128, 128, 0.25)',
+                        ? '#FF8B9B'
+                        : theme.borderSubtle,
                     },
                   ]}>
                   <Feather name="user" size={18} color={theme.textSecondary} />
@@ -255,7 +256,7 @@ export default function RegisterScreen() {
                   />
                 </View>
                 {errors.username ? (
-                  <ThemedText type="small" style={styles.fieldError}>
+                  <ThemedText type="small" accessibilityLiveRegion="polite" style={styles.fieldError}>
                     {errors.username}
                   </ThemedText>
                 ) : null}
@@ -272,8 +273,8 @@ export default function RegisterScreen() {
                     {
                       backgroundColor: theme.backgroundElement,
                       borderColor: errors.password
-                        ? '#E5484D'
-                        : 'rgba(128, 128, 128, 0.25)',
+                        ? '#FF8B9B'
+                        : theme.borderSubtle,
                     },
                   ]}>
                   <Feather name="lock" size={18} color={theme.textSecondary} />
@@ -289,16 +290,17 @@ export default function RegisterScreen() {
                   />
                   <Pressable
                     onPress={() => setShowPassword((prev) => !prev)}
-                    hitSlop={8}>
-                    <Feather
+                    hitSlop={8}
+                    accessibilityLabel={showPassword ? 'Hide password' : 'Show password'}>
+                    <FadeContent key={String(showPassword)}><Feather
                       name={showPassword ? 'eye-off' : 'eye'}
                       size={18}
                       color={theme.textSecondary}
-                    />
+                    /></FadeContent>
                   </Pressable>
                 </View>
                 {errors.password ? (
-                  <ThemedText type="small" style={styles.fieldError}>
+                  <ThemedText type="small" accessibilityLiveRegion="polite" style={styles.fieldError}>
                     {errors.password}
                   </ThemedText>
                 ) : null}
@@ -315,8 +317,8 @@ export default function RegisterScreen() {
                     {
                       backgroundColor: theme.backgroundElement,
                       borderColor: errors.confirmPassword
-                        ? '#E5484D'
-                        : 'rgba(128, 128, 128, 0.25)',
+                        ? '#FF8B9B'
+                        : theme.borderSubtle,
                     },
                   ]}>
                   <Feather name="check-circle" size={18} color={theme.textSecondary} />
@@ -332,7 +334,7 @@ export default function RegisterScreen() {
                   />
                 </View>
                 {errors.confirmPassword ? (
-                  <ThemedText type="small" style={styles.fieldError}>
+                  <ThemedText type="small" accessibilityLiveRegion="polite" style={styles.fieldError}>
                     {errors.confirmPassword}
                   </ThemedText>
                 ) : null}
@@ -344,7 +346,7 @@ export default function RegisterScreen() {
                 disabled={isLoading}
                 style={({ pressed }) => [
                   styles.submitButton,
-                  { backgroundColor: theme.text },
+                  { backgroundColor: theme.accent },
                   (pressed || isLoading) && styles.buttonPressed,
                 ]}
                 accessibilityRole="button"
@@ -370,7 +372,7 @@ export default function RegisterScreen() {
                 ID but do not persist new users.
               </ThemedText>
             </ThemedView>
-          </View>
+          </Entrance>
         </ScrollView>
       </KeyboardAvoidingView>
     </ThemedView>
@@ -424,10 +426,15 @@ const styles = StyleSheet.create({
   },
   errorBannerText: {
     flex: 1,
-    color: '#E5484D',
+    color: '#FF8B9B',
     lineHeight: 18,
   },
   formCard: {
+    padding: 20,
+    backgroundColor: '#101C30',
+    borderRadius: 24,
+    borderWidth: 1,
+    borderColor: 'rgba(151, 181, 222, 0.18)',
     gap: Spacing.three,
   },
   row: {
@@ -455,7 +462,7 @@ const styles = StyleSheet.create({
     paddingVertical: Spacing.two,
   },
   fieldError: {
-    color: '#E5484D',
+    color: '#FF8B9B',
     fontSize: 12,
   },
   submitButton: {
@@ -474,7 +481,6 @@ const styles = StyleSheet.create({
   },
   buttonPressed: {
     opacity: 0.8,
-    transform: [{ scale: 0.99 }],
   },
   infoBox: {
     flexDirection: 'row',

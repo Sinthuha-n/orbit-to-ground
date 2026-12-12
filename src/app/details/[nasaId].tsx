@@ -1,3 +1,5 @@
+import { Entrance, SpringPressable as Pressable } from '@/components/space-ui';
+import { useReducedMotion } from 'react-native-reanimated';
 import Feather from '@expo/vector-icons/Feather';
 import { Image } from 'expo-image';
 import { router, useLocalSearchParams } from 'expo-router';
@@ -6,7 +8,6 @@ import {
   ActivityIndicator,
   KeyboardAvoidingView,
   Platform,
-  Pressable,
   RefreshControl,
   ScrollView,
   StyleSheet,
@@ -41,6 +42,7 @@ function formatDate(dateStr?: string | null): string | null {
 export default function DetailsScreen() {
   const insets = useSafeAreaInsets();
   const theme = useTheme();
+  const reduced = useReducedMotion();
   const { nasaId } = useLocalSearchParams<{ nasaId?: string }>();
 
   // Validate the ID parameter before performing any request
@@ -115,7 +117,7 @@ export default function DetailsScreen() {
         <View style={[styles.innerContainer, containerPadding]}>
           {renderTopBar('Invalid Request')}
           <ThemedView type="backgroundElement" style={styles.stateCard}>
-            <Feather name="alert-triangle" size={44} color="#E5484D" />
+            <Feather name="alert-triangle" size={44} color="#FF8B9B" />
             <ThemedText type="default" style={styles.stateTitle}>
               Invalid Observation ID
             </ThemedText>
@@ -129,7 +131,7 @@ export default function DetailsScreen() {
               onPress={() => router.back()}
               style={({ pressed }) => [
                 styles.actionButton,
-                { backgroundColor: theme.text },
+                { backgroundColor: theme.accent },
                 pressed && styles.buttonPressed,
               ]}>
               <ThemedText style={[styles.actionButtonText, { color: theme.background }]}>
@@ -149,7 +151,7 @@ export default function DetailsScreen() {
         <View style={[styles.innerContainer, containerPadding]}>
           {renderTopBar(validId)}
           <View style={styles.stateCenter}>
-            <ActivityIndicator size="large" color="#208AEF" />
+            <ActivityIndicator size="large" color="#70D7F4" />
             <ThemedText type="default" style={styles.stateTitle}>
               Loading orbital observation...
             </ThemedText>
@@ -187,7 +189,7 @@ export default function DetailsScreen() {
               <Feather
                 name={is404 ? 'file-text' : 'alert-circle'}
                 size={32}
-                color={is404 ? theme.textSecondary : '#E5484D'}
+                color={is404 ? theme.textSecondary : '#FF8B9B'}
               />
             </View>
             <ThemedText type="default" style={styles.stateTitle}>
@@ -205,7 +207,7 @@ export default function DetailsScreen() {
                 onPress={() => refetch()}
                 style={({ pressed }) => [
                   styles.actionButton,
-                  { backgroundColor: theme.text },
+                  { backgroundColor: theme.accent },
                   pressed && styles.buttonPressed,
                 ]}
                 accessibilityRole="button"
@@ -220,7 +222,7 @@ export default function DetailsScreen() {
                 onPress={() => router.back()}
                 style={({ pressed }) => [
                   styles.actionButton,
-                  { backgroundColor: theme.text },
+                  { backgroundColor: theme.accent },
                   pressed && styles.buttonPressed,
                 ]}>
                 <ThemedText style={[styles.actionButtonText, { color: theme.background }]}>
@@ -259,140 +261,140 @@ export default function DetailsScreen() {
               onRefresh={() => {
                 refetch();
               }}
-              tintColor={theme.text}
+              tintColor={theme.accent}
+              colors={[theme.accent]}
             />
           }>
-          <View style={styles.innerContainer}>
+          <Entrance style={styles.innerContainer}>
             {/* From Orbit Section Header */}
             <View style={styles.orbitBadgeRow}>
-              <View style={[styles.orbitBadge, { backgroundColor: '#208AEF' }]}>
+              <View style={[styles.orbitBadge, { backgroundColor: theme.accentSoft }]}>
                 <Feather name="globe" size={13} color="#FFFFFF" />
-                <ThemedText style={styles.orbitBadgeText}>From Orbit • Satellite Observation</ThemedText>
+                <ThemedText style={styles.orbitBadgeText}>FROM ORBIT</ThemedText>
               </View>
             </View>
 
             {/* Orbital Image Presentation or Unavailable Image Fallback */}
             <View style={[styles.imageCard, { backgroundColor: theme.backgroundSelected }]}>
-            {shouldShowImage ? (
-              <Image
-                source={{ uri: observation.imageUrl! }}
-                style={styles.orbitalImage}
-                contentFit="cover"
-                transition={250}
-                onError={() => setHasImageError(true)}
-                accessibilityLabel={observation.title}
-              />
-            ) : (
-              <View style={styles.imageFallback}>
-                <Feather name="image" size={48} color={theme.textSecondary} />
-                <ThemedText type="small" themeColor="textSecondary" style={styles.imageFallbackText}>
-                  Orbital image unavailable for this observation
+              {shouldShowImage ? (
+                <Image
+                  source={{ uri: observation.imageUrl! }}
+                  style={styles.orbitalImage}
+                  contentFit="cover"
+                  transition={reduced ? 0 : 250}
+                  onError={() => setHasImageError(true)}
+                  accessibilityLabel={observation.title}
+                />
+              ) : (
+                <View style={styles.imageFallback}>
+                  <Feather name="image" size={48} color={theme.textSecondary} />
+                  <ThemedText type="small" themeColor="textSecondary" style={styles.imageFallbackText}>
+                    Orbital image unavailable for this observation
+                  </ThemedText>
+                </View>
+              )}
+              <View style={styles.imageCaption}>
+                <ThemedText type="code" style={{ color: '#70D7F4', letterSpacing: 2, fontSize: 10 }}>EARTH / OBSERVATION</ThemedText>
+                <ThemedText type="subtitle" style={styles.titleText}>{observation.title}</ThemedText>
+              </View>
+            </View>
+
+            {/* Metadata Badges Row */}
+            <View style={styles.badgeRow}>
+              {observation.center ? (
+                <View style={[styles.chip, { backgroundColor: theme.backgroundElement }]}>
+                  <Feather name="compass" size={12} color={theme.text} />
+                  <ThemedText type="code" style={styles.chipText}>
+                    Center: {observation.center}
+                  </ThemedText>
+                </View>
+              ) : null}
+
+              {formattedDate ? (
+                <View style={[styles.chip, { backgroundColor: theme.backgroundElement }]}>
+                  <Feather name="calendar" size={12} color={theme.text} />
+                  <ThemedText type="code" style={styles.chipText}>
+                    {formattedDate}
+                  </ThemedText>
+                </View>
+              ) : null}
+
+              <View style={[styles.chip, { backgroundColor: theme.backgroundElement }]}>
+                <ThemedText type="code" style={styles.chipText}>
+                  #{observation.id}
                 </ThemedText>
               </View>
-            )}
-          </View>
+            </View>
 
-          {/* Metadata Badges Row */}
-          <View style={styles.badgeRow}>
-            {observation.center ? (
-              <View style={[styles.chip, { backgroundColor: theme.backgroundElement }]}>
-                <Feather name="compass" size={12} color={theme.text} />
-                <ThemedText type="code" style={styles.chipText}>
-                  Center: {observation.center}
+            {/* Credit / Photographer Attribution */}
+            {observation.credit ? (
+              <View style={styles.creditRow}>
+                <Feather name="award" size={14} color={theme.textSecondary} />
+                <ThemedText type="small" themeColor="textSecondary" style={styles.creditText}>
+                  {observation.credit}
                 </ThemedText>
               </View>
             ) : null}
 
-            {formattedDate ? (
-              <View style={[styles.chip, { backgroundColor: theme.backgroundElement }]}>
-                <Feather name="calendar" size={12} color={theme.text} />
-                <ThemedText type="code" style={styles.chipText}>
-                  {formattedDate}
+            {/* Description Section */}
+            <ThemedView type="backgroundElement" style={styles.descriptionSection}>
+              <View style={styles.sectionHeader}>
+                <Feather name="info" size={16} color={theme.text} />
+                <ThemedText type="smallBold" style={styles.sectionTitle}>
+                  Observation Overview
                 </ThemedText>
               </View>
-            ) : null}
 
-            <View style={[styles.chip, { backgroundColor: theme.backgroundElement }]}>
-              <ThemedText type="code" style={styles.chipText}>
-                #{observation.id}
-              </ThemedText>
-            </View>
-          </View>
+              {observation.description ? (
+                <ThemedText
+                  type="default"
+                  themeColor="textSecondary"
+                  style={styles.descriptionBody}>
+                  {observation.description}
+                </ThemedText>
+              ) : (
+                <ThemedText
+                  type="small"
+                  themeColor="textSecondary"
+                  style={styles.descriptionMissing}>
+                  No written description was recorded for this observation.
+                </ThemedText>
+              )}
+            </ThemedView>
 
-          {/* Title */}
-          <ThemedText type="subtitle" style={styles.titleText}>
-            {observation.title}
-          </ThemedText>
+            {/* From Ground Section (Personal Field Journal & Comparison Photo) */}
+            <GroundJournalEditor
+              nasaId={observation.id}
+              title={observation.title}
+              thumbnailUrl={observation.thumbnailUrl || observation.imageUrl}
+              center={observation.center}
+              dateCreated={observation.dateCreated}
+            />
 
-          {/* Credit / Photographer Attribution */}
-          {observation.credit ? (
-            <View style={styles.creditRow}>
-              <Feather name="award" size={14} color={theme.textSecondary} />
-              <ThemedText type="small" themeColor="textSecondary" style={styles.creditText}>
-                {observation.credit}
-              </ThemedText>
-            </View>
-          ) : null}
-
-          {/* Description Section */}
-          <ThemedView type="backgroundElement" style={styles.descriptionSection}>
-            <View style={styles.sectionHeader}>
-              <Feather name="info" size={16} color={theme.text} />
-              <ThemedText type="smallBold" style={styles.sectionTitle}>
-                Observation Overview
-              </ThemedText>
-            </View>
-
-            {observation.description ? (
-              <ThemedText
-                type="default"
-                themeColor="textSecondary"
-                style={styles.descriptionBody}>
-                {observation.description}
-              </ThemedText>
-            ) : (
-              <ThemedText
-                type="small"
-                themeColor="textSecondary"
-                style={styles.descriptionMissing}>
-                No written description was recorded for this observation.
-              </ThemedText>
-            )}
-          </ThemedView>
-
-          {/* From Ground Section (Personal Field Journal & Comparison Photo) */}
-          <GroundJournalEditor
-            nasaId={observation.id}
-            title={observation.title}
-            thumbnailUrl={observation.thumbnailUrl || observation.imageUrl}
-            center={observation.center}
-            dateCreated={observation.dateCreated}
-          />
-
-          {/* Scientific Keywords */}
-          {observation.keywords.length > 0 ? (
-            <View style={styles.keywordsSection}>
-              <ThemedText type="smallBold" themeColor="textSecondary" style={styles.keywordsHeading}>
-                Keywords & Topics
-              </ThemedText>
-              <View style={styles.keywordsWrap}>
-                {observation.keywords.map((kw, idx) => (
-                  <View
-                    key={`${kw}-${idx}`}
-                    style={[styles.keywordTag, { backgroundColor: theme.backgroundElement }]}>
-                    <ThemedText type="code" style={styles.keywordText}>
-                      {kw}
-                    </ThemedText>
-                  </View>
-                ))}
+            {/* Scientific Keywords */}
+            {observation.keywords.length > 0 ? (
+              <View style={styles.keywordsSection}>
+                <ThemedText type="smallBold" themeColor="textSecondary" style={styles.keywordsHeading}>
+                  Keywords & Topics
+                </ThemedText>
+                <View style={styles.keywordsWrap}>
+                  {observation.keywords.map((kw, idx) => (
+                    <View
+                      key={`${kw}-${idx}`}
+                      style={[styles.keywordTag, { backgroundColor: theme.backgroundElement }]}>
+                      <ThemedText type="code" style={styles.keywordText}>
+                        {kw}
+                      </ThemedText>
+                    </View>
+                  ))}
+                </View>
               </View>
-            </View>
-          ) : null}
-        </View>
-      </ScrollView>
-    </KeyboardAvoidingView>
-  </ThemedView>
-);
+            ) : null}
+          </Entrance>
+        </ScrollView>
+      </KeyboardAvoidingView>
+    </ThemedView>
+  );
 }
 
 const styles = StyleSheet.create({
@@ -404,7 +406,7 @@ const styles = StyleSheet.create({
   },
   stickyHeaderWrapper: {
     borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: 'rgba(128, 128, 128, 0.15)',
+    borderBottomColor: 'rgba(151, 181, 222, 0.18)',
     zIndex: 10,
   },
   innerContainer: {
@@ -445,7 +447,7 @@ const styles = StyleSheet.create({
     paddingVertical: Spacing.two,
     paddingHorizontal: Spacing.three,
     borderRadius: Spacing.five,
-    minHeight: 40,
+    minHeight: 48,
   },
   backButtonLabel: {
     fontWeight: '600',
@@ -455,7 +457,8 @@ const styles = StyleSheet.create({
     fontSize: 12,
     textTransform: 'uppercase',
     letterSpacing: 0.5,
-    maxWidth: 180,
+    flex: 1,
+    minWidth: 0,
   },
   topBarPlaceholder: {
     width: 44,
@@ -463,14 +466,13 @@ const styles = StyleSheet.create({
   },
   buttonPressed: {
     opacity: 0.75,
-    transform: [{ scale: 0.98 }],
   },
   scrollContent: {
     paddingTop: Spacing.four,
   },
   imageCard: {
     width: '100%',
-    aspectRatio: 16 / 10,
+    minHeight: 320,
     borderRadius: Spacing.four,
     overflow: 'hidden',
     marginBottom: Spacing.four,
@@ -479,7 +481,17 @@ const styles = StyleSheet.create({
   },
   orbitalImage: {
     width: '100%',
-    height: '100%',
+    height: 320,
+  },
+  imageCaption: {
+    padding: 24,
+    gap: 10,
+    backgroundColor: '#101E36',
+    borderTopWidth: 1,
+    borderColor: 'rgba(151, 181, 222, 0.18)',
+    marginTop: -28,
+    borderTopLeftRadius: 24,
+    borderTopRightRadius: 24,
   },
   imageFallback: {
     flex: 1,
@@ -500,6 +512,7 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.three,
   },
   chip: {
+    maxWidth: '100%',
     flexDirection: 'row',
     alignItems: 'center',
     gap: Spacing.one,
@@ -508,6 +521,7 @@ const styles = StyleSheet.create({
     borderRadius: Spacing.three,
   },
   chipText: {
+    flexShrink: 1,
     fontSize: 11,
     fontWeight: '700',
     letterSpacing: 0.3,
@@ -526,6 +540,7 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.four,
   },
   creditText: {
+    flex: 1,
     fontSize: 13,
     fontStyle: 'italic',
   },
@@ -535,7 +550,7 @@ const styles = StyleSheet.create({
     gap: Spacing.two,
     marginBottom: Spacing.four,
     borderWidth: StyleSheet.hairlineWidth,
-    borderColor: 'rgba(128, 128, 128, 0.15)',
+    borderColor: 'rgba(151, 181, 222, 0.18)',
   },
   sectionHeader: {
     flexDirection: 'row',

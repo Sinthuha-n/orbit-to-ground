@@ -1,12 +1,13 @@
+import { StatusBar } from 'expo-status-bar';
+import { useReducedMotion } from 'react-native-reanimated';
 import Feather from '@expo/vector-icons/Feather';
-import { DarkTheme, DefaultTheme, Stack, ThemeProvider, router, useSegments } from 'expo-router';
+import { DarkTheme, Stack, ThemeProvider, router, useSegments } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import React, { useEffect } from 'react';
 import {
   ActivityIndicator,
   Pressable,
   StyleSheet,
-  useColorScheme,
   View,
 } from 'react-native';
 import { Provider } from 'react-redux';
@@ -26,6 +27,7 @@ function RootNavigationContent() {
     useAuthSession();
   const segments = useSegments();
   const theme = useTheme();
+  const reduced = useReducedMotion();
 
   // Guard all authenticated routes and handle redirection
   useEffect(() => {
@@ -90,7 +92,7 @@ function RootNavigationContent() {
   }
 
   return (
-    <Stack screenOptions={{ headerShown: false }}>
+    <Stack screenOptions={{ headerShown: false, animation: reduced ? 'none' : 'fade', contentStyle: { backgroundColor: theme.background } }}>
       <Stack.Screen name="(auth)/login" options={{ headerShown: false }} />
       <Stack.Screen name="(auth)/register" options={{ headerShown: false }} />
       <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
@@ -100,11 +102,12 @@ function RootNavigationContent() {
 }
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
+  const theme = useTheme();
 
   return (
     <Provider store={store}>
-      <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
+      <ThemeProvider value={{ ...DarkTheme, colors: { ...DarkTheme.colors, background: theme.background, card: theme.backgroundElement, text: theme.text, primary: theme.accent } }}>
+        <StatusBar style="light" />
         <AnimatedSplashOverlay />
         <RootNavigationContent />
       </ThemeProvider>

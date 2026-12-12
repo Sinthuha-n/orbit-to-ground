@@ -1,3 +1,4 @@
+import { Entrance, FadeContent, FocusInput as TextInput, OrbitArtwork, SpringPressable as Pressable } from '@/components/space-ui';
 import Feather from '@expo/vector-icons/Feather';
 import { router, useLocalSearchParams } from 'expo-router';
 import React, { useState } from 'react';
@@ -5,10 +6,8 @@ import {
   ActivityIndicator,
   KeyboardAvoidingView,
   Platform,
-  Pressable,
   ScrollView,
   StyleSheet,
-  TextInput,
   View,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -122,24 +121,23 @@ export default function LoginScreen() {
           ]}
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}>
-          <View style={styles.container}>
+          <Entrance style={styles.container}>
             {/* Logo & Hero */}
             <View style={styles.heroSection}>
-              <View style={[styles.iconBox, { backgroundColor: theme.backgroundElement }]}>
-                <Feather name="globe" size={40} color={theme.text} />
-              </View>
+              <OrbitArtwork />
+              <ThemedText type="code" style={{ color: theme.accent, letterSpacing: 3, fontSize: 10 }}>YOUR WINDOW TO EARTH</ThemedText>
               <ThemedText type="subtitle" style={styles.appName}>
                 Orbit to Ground
               </ThemedText>
               <ThemedText type="small" themeColor="textSecondary" style={styles.appSubtitle}>
-                Sign in to access NASA Earth observation logs
+                Discover from orbit. Connect on the ground.
               </ThemedText>
             </View>
 
             {/* Notice banner (e.g. from registration simulation) */}
             {params.notice ? (
               <View style={[styles.noticeBanner, { backgroundColor: 'rgba(32, 138, 239, 0.12)' }]}>
-                <Feather name="info" size={16} color="#208AEF" />
+                <Feather name="info" size={16} color="#70D7F4" />
                 <ThemedText type="small" style={styles.noticeText}>
                   {params.notice}
                 </ThemedText>
@@ -149,8 +147,8 @@ export default function LoginScreen() {
             {/* General Error Banner */}
             {errors.general ? (
               <View style={[styles.errorBanner, { backgroundColor: 'rgba(229, 72, 77, 0.12)' }]}>
-                <Feather name="alert-circle" size={16} color="#E5484D" />
-                <ThemedText type="small" style={styles.errorBannerText}>
+                <Feather name="alert-circle" size={16} color="#FF8B9B" />
+                <ThemedText type="small" accessibilityRole="alert" accessibilityLiveRegion="polite" style={styles.errorBannerText}>
                   {errors.general}
                 </ThemedText>
               </View>
@@ -169,8 +167,8 @@ export default function LoginScreen() {
                     {
                       backgroundColor: theme.backgroundElement,
                       borderColor: errors.username
-                        ? '#E5484D'
-                        : 'rgba(128, 128, 128, 0.25)',
+                        ? '#FF8B9B'
+                        : theme.borderSubtle,
                     },
                   ]}>
                   <Feather name="user" size={18} color={theme.textSecondary} />
@@ -186,7 +184,7 @@ export default function LoginScreen() {
                   />
                 </View>
                 {errors.username ? (
-                  <ThemedText type="small" style={styles.fieldError}>
+                  <ThemedText type="small" accessibilityLiveRegion="polite" style={styles.fieldError}>
                     {errors.username}
                   </ThemedText>
                 ) : null}
@@ -203,8 +201,8 @@ export default function LoginScreen() {
                     {
                       backgroundColor: theme.backgroundElement,
                       borderColor: errors.password
-                        ? '#E5484D'
-                        : 'rgba(128, 128, 128, 0.25)',
+                        ? '#FF8B9B'
+                        : theme.borderSubtle,
                     },
                   ]}>
                   <Feather name="lock" size={18} color={theme.textSecondary} />
@@ -223,15 +221,15 @@ export default function LoginScreen() {
                     hitSlop={8}
                     accessibilityRole="button"
                     accessibilityLabel={showPassword ? 'Hide password' : 'Show password'}>
-                    <Feather
+                    <FadeContent key={String(showPassword)}><Feather
                       name={showPassword ? 'eye-off' : 'eye'}
                       size={18}
                       color={theme.textSecondary}
-                    />
+                    /></FadeContent>
                   </Pressable>
                 </View>
                 {errors.password ? (
-                  <ThemedText type="small" style={styles.fieldError}>
+                  <ThemedText type="small" accessibilityLiveRegion="polite" style={styles.fieldError}>
                     {errors.password}
                   </ThemedText>
                 ) : null}
@@ -243,7 +241,7 @@ export default function LoginScreen() {
                 disabled={isLoading}
                 style={({ pressed }) => [
                   styles.submitButton,
-                  { backgroundColor: theme.text },
+                  { backgroundColor: theme.accent },
                   (pressed || isLoading) && styles.buttonPressed,
                 ]}
                 accessibilityRole="button"
@@ -265,10 +263,10 @@ export default function LoginScreen() {
             <ThemedView type="backgroundElement" style={styles.demoCard}>
               <View style={styles.demoHeader}>
                 <Feather name="key" size={16} color={theme.text} />
-                <ThemedText type="smallBold">Demo Credentials</ThemedText>
+                <ThemedText type="smallBold">Explore with a demo account</ThemedText>
               </View>
               <ThemedText type="small" themeColor="textSecondary" style={styles.demoDesc}>
-                Use DummyJSON test account:{' '}
+                Demo access:{' '}
                 <ThemedText type="code">{DEMO_USER}</ThemedText> /{' '}
                 <ThemedText type="code">{DEMO_PASS}</ThemedText>
               </ThemedText>
@@ -282,7 +280,7 @@ export default function LoginScreen() {
                 accessibilityRole="button"
                 accessibilityLabel="Auto-fill demo credentials">
                 <ThemedText type="smallBold" style={{ color: theme.text }}>
-                  Auto-fill Demo Credentials
+                  Try the demo account
                 </ThemedText>
               </Pressable>
             </ThemedView>
@@ -296,7 +294,7 @@ export default function LoginScreen() {
                 <ThemedText type="linkPrimary">Create an account</ThemedText>
               </Pressable>
             </View>
-          </View>
+          </Entrance>
         </ScrollView>
       </KeyboardAvoidingView>
     </ThemedView>
@@ -325,17 +323,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: Spacing.one,
   },
-  iconBox: {
-    width: 80,
-    height: 80,
-    borderRadius: 40,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: Spacing.two,
-  },
   appName: {
     fontWeight: '800',
-    fontSize: 28,
+    fontSize: 32,
+    letterSpacing: -1,
   },
   appSubtitle: {
     textAlign: 'center',
@@ -349,7 +340,7 @@ const styles = StyleSheet.create({
   },
   noticeText: {
     flex: 1,
-    color: '#208AEF',
+    color: '#70D7F4',
     lineHeight: 18,
   },
   errorBanner: {
@@ -361,10 +352,15 @@ const styles = StyleSheet.create({
   },
   errorBannerText: {
     flex: 1,
-    color: '#E5484D',
+    color: '#FF8B9B',
     lineHeight: 18,
   },
   formCard: {
+    padding: 20,
+    backgroundColor: '#101C30',
+    borderRadius: 24,
+    borderWidth: 1,
+    borderColor: 'rgba(151, 181, 222, 0.18)',
     gap: Spacing.three,
   },
   fieldGroup: {
@@ -388,7 +384,7 @@ const styles = StyleSheet.create({
     paddingVertical: Spacing.two,
   },
   fieldError: {
-    color: '#E5484D',
+    color: '#FF8B9B',
     fontSize: 12,
   },
   submitButton: {
@@ -407,7 +403,6 @@ const styles = StyleSheet.create({
   },
   buttonPressed: {
     opacity: 0.8,
-    transform: [{ scale: 0.99 }],
   },
   demoCard: {
     padding: Spacing.three,
@@ -432,6 +427,7 @@ const styles = StyleSheet.create({
   },
   registerLinkRow: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
     justifyContent: 'center',
     marginTop: Spacing.one,
