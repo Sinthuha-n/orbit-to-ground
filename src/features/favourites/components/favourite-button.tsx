@@ -7,11 +7,19 @@ import {
   StyleSheet,
   ViewStyle,
 } from 'react-native';
+import Animated, {
+  useAnimatedStyle,
+  useReducedMotion,
+  useSharedValue,
+  withSequence,
+  withSpring,
+  withTiming,
+} from 'react-native-reanimated';
 
-import { Spacing } from '@/constants/theme';
-import { useFavourites } from '@/hooks/use-favourites';
+import { MinTouchTarget, Spacing } from '@/constants/theme';
+import { useFavourites } from '@/features/favourites/hooks/use-favourites';
+import { ToggleFavouritePayload } from '@/features/favourites/types/favourites';
 import { useTheme } from '@/hooks/use-theme';
-import { ToggleFavouritePayload } from '@/types/favourites';
 
 interface FavouriteButtonProps {
   item: ToggleFavouritePayload;
@@ -28,12 +36,31 @@ export function FavouriteButton({
 }: FavouriteButtonProps) {
   const theme = useTheme();
   const { isFavourite, toggleFavourite } = useFavourites();
+  const reduceMotion = useReducedMotion();
+  const scale = useSharedValue(1);
 
   const isFav = isFavourite(item.nasaId);
 
+  const animatedIconStyle = useAnimatedStyle(() => ({
+    transform: [{ scale: scale.value }],
+  }));
+
   const handlePress = (e: GestureResponderEvent) => {
     e.stopPropagation();
-    toggleFavourite(item);
+    toggleFavourite(item, (isNowFav) => {
+      if (reduceMotion) return;
+      if (isNowFav) {
+        scale.value = withSequence(
+          withSpring(1.26, { damping: 10, stiffness: 280 }),
+          withSpring(1, { damping: 14, stiffness: 220 })
+        );
+      } else {
+        scale.value = withSequence(
+          withTiming(0.84, { duration: 90 }),
+          withSpring(1, { damping: 14, stiffness: 220 })
+        );
+      }
+    });
   };
 
   const getContainerStyle = (pressed: boolean) => {
@@ -94,20 +121,22 @@ export function FavouriteButton({
           : 'Saves this orbital observation to your favourites'
       }
       style={({ pressed }) => getContainerStyle(pressed)}>
-      <Feather
-        name="heart"
-        size={size}
-        color={isFav ? '#E5484D' : variant === 'floating' ? '#FFFFFF' : theme.text}
-      />
+      <Animated.View style={animatedIconStyle}>
+        <Feather
+          name="heart"
+          size={size}
+          color={isFav ? theme.danger : variant === 'floating' ? '#FFFFFF' : theme.text}
+        />
+      </Animated.View>
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
   floatingContainer: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
+    width: MinTouchTarget,
+    height: MinTouchTarget,
+    borderRadius: MinTouchTarget / 2,
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
@@ -118,16 +147,16 @@ const styles = StyleSheet.create({
     elevation: 3,
   },
   topBarContainer: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
+    width: MinTouchTarget,
+    height: MinTouchTarget,
+    borderRadius: MinTouchTarget / 2,
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
   },
   inlineContainer: {
-    width: 44,
-    height: 44,
+    width: MinTouchTarget,
+    height: MinTouchTarget,
     borderRadius: Spacing.three,
     alignItems: 'center',
     justifyContent: 'center',

@@ -1,6 +1,6 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 
-import { User } from '@/types/auth';
+import { User } from '@/features/auth/types/auth';
 
 export interface SessionRestoreError {
   isNetworkError: boolean;

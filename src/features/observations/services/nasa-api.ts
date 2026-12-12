@@ -8,7 +8,7 @@ import {
   NasaEarthObservation,
   NasaImageDetail,
   NasaSearchResponse,
-} from '@/types/nasa';
+} from '@/features/observations/types/nasa';
 
 export const nasaApi = createApi({
   reducerPath: 'nasaApi',

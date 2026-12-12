@@ -14,14 +14,14 @@ import {
 
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { Spacing } from '@/constants/theme';
-import { useAuthSession } from '@/hooks/use-auth-session';
-import { useFavourites } from '@/hooks/use-favourites';
-import { useTheme } from '@/hooks/use-theme';
+import { MinTouchTarget, Spacing } from '@/constants/theme';
+import { useAuthSession } from '@/features/auth/hooks/use-auth-session';
+import { useFavourites } from '@/features/favourites/hooks/use-favourites';
 import {
   deleteGroundPhoto,
   saveGroundPhoto,
-} from '@/services/photo-storage';
+} from '@/features/journal/services/photo-storage';
+import { useTheme } from '@/hooks/use-theme';
 
 interface GroundJournalEditorProps {
   nasaId: string;
@@ -319,16 +319,25 @@ export function GroundJournalEditor({
               Processing persistent ground photo...
             </ThemedText>
           </View>
-        ) : currentPhotoUri && !photoError ? (
+        ) : currentPhotoUri ? (
           <View style={styles.photoContainer}>
-            <Image
-              source={{ uri: currentPhotoUri }}
-              style={styles.groundImage}
-              contentFit="cover"
-              transition={200}
-              onError={() => setPhotoError(true)}
-              accessibilityLabel="Ground comparison photo taken by user"
-            />
+            {photoError ? (
+              <View style={[styles.photoLoadingBox, { backgroundColor: theme.backgroundSelected }]}>
+                <Feather name="alert-triangle" size={28} color="#E5484D" />
+                <ThemedText type="small" themeColor="textSecondary">
+                  Ground photo could not be loaded from storage.
+                </ThemedText>
+              </View>
+            ) : (
+              <Image
+                source={{ uri: currentPhotoUri }}
+                style={styles.groundImage}
+                contentFit="cover"
+                transition={200}
+                onError={() => setPhotoError(true)}
+                accessibilityLabel="Ground comparison photo taken by user"
+              />
+            )}
             <View style={styles.photoActionRow}>
               <Pressable
                 onPress={handleTakePhoto}
@@ -639,7 +648,7 @@ const styles = StyleSheet.create({
     paddingVertical: Spacing.one,
     paddingHorizontal: Spacing.three,
     borderRadius: Spacing.two,
-    minHeight: 36,
+    minHeight: MinTouchTarget,
   },
   photoActionText: {
     fontSize: 12,
@@ -693,7 +702,7 @@ const styles = StyleSheet.create({
     paddingVertical: Spacing.two,
     paddingHorizontal: Spacing.three,
     borderRadius: Spacing.four,
-    minHeight: 40,
+    minHeight: MinTouchTarget,
   },
   secondaryButtonText: {
     fontSize: 13,
@@ -762,7 +771,7 @@ const styles = StyleSheet.create({
     paddingVertical: Spacing.two,
     paddingHorizontal: Spacing.four,
     borderRadius: Spacing.four,
-    minHeight: 38,
+    minHeight: MinTouchTarget,
     minWidth: 100,
   },
   saveNoteText: {
@@ -802,6 +811,7 @@ const styles = StyleSheet.create({
     paddingVertical: Spacing.one,
     paddingHorizontal: Spacing.two,
     borderRadius: Spacing.two,
+    minHeight: MinTouchTarget,
   },
   noteEditText: {
     fontSize: 12,

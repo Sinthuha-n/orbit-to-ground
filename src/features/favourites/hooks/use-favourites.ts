@@ -4,9 +4,7 @@ import { Alert } from 'react-native';
 import {
   loadUserFavourites,
   saveUserFavourites,
-} from '@/services/favourites-storage';
-import { deleteNasaPhotoDirectory } from '@/services/photo-storage';
-import { store, useAppDispatch, useAppSelector } from '@/store';
+} from '@/features/favourites/services/favourites-storage';
 import {
   clearFavouritesView,
   removeFavouriteItem,
@@ -16,13 +14,15 @@ import {
   setRestoring,
   toggleFavouriteItem,
   updateJournalEntry,
-} from '@/store/slices/favourites-slice';
+} from '@/features/favourites/store/favourites-slice';
 import {
   FavouriteItem,
   hasJournalEntry,
   JournalEntry,
   ToggleFavouritePayload,
-} from '@/types/favourites';
+} from '@/features/favourites/types/favourites';
+import { deleteNasaPhotoDirectory } from '@/features/journal/services/photo-storage';
+import { store, useAppDispatch, useAppSelector } from '@/store';
 
 export function useFavourites() {
   const dispatch = useAppDispatch();
@@ -87,9 +87,11 @@ export function useFavourites() {
       const cleanNasaId = nasaId.trim();
       dispatch(removeFavouriteItem({ userId, nasaId: cleanNasaId }));
 
-      const updatedItems = favouritesState.items.filter(
-        (fav) => fav.nasaId !== cleanNasaId
-      );
+      const currentUserId = store.getState().auth.user?.id ?? null;
+      if (currentUserId === null || String(currentUserId) !== String(userId)) {
+        return;
+      }
+      const updatedItems = store.getState().favourites.items;
 
       try {
         await saveUserFavourites(userId, updatedItems);
@@ -98,7 +100,7 @@ export function useFavourites() {
         console.error('Failed to persist removal:', err);
       }
     },
-    [userId, favouritesState.items, dispatch]
+    [userId, dispatch]
   );
 
   const removeFavourite = useCallback(
@@ -172,20 +174,14 @@ export function useFavourites() {
           })
         );
 
-        const updatedItems: FavouriteItem[] = [
-          {
-            ...item,
-            nasaId: cleanNasaId,
-            savedAt: new Date().toISOString(),
-            journal: null,
-          },
-          ...currentItems,
-        ];
-
-        try {
-          await saveUserFavourites(userId, updatedItems);
-        } catch (err) {
-          console.error('Failed to persist favourite addition:', err);
+        const currentUserId = store.getState().auth.user?.id ?? null;
+        if (currentUserId !== null && String(currentUserId) === String(userId)) {
+          const updatedItems = store.getState().favourites.items;
+          try {
+            await saveUserFavourites(userId, updatedItems);
+          } catch (err) {
+            console.error('Failed to persist favourite addition:', err);
+          }
         }
         onToggled?.(true);
       }
@@ -230,24 +226,18 @@ export function useFavourites() {
         })
       );
 
-      const updatedItems = favouritesState.items.map((fav) => {
-        if (fav.nasaId === cleanNasaId) {
-          return {
-            ...fav,
-            journal,
-          };
-        }
-        return fav;
-      });
+      const updatedItems = store.getState().favourites.items;
 
       try {
         await saveUserFavourites(userId, updatedItems);
-      } catch (err: any) {
+      } catch (err: unknown) {
         console.error('Failed to save journal to storage:', err);
-        throw new Error(err?.message || 'Failed to save journal entry. Please retry.');
+        throw new Error(
+          err instanceof Error ? err.message : 'Failed to save journal entry. Please retry.'
+        );
       }
     },
-    [userId, favouritesState.items, dispatch]
+    [userId, dispatch]
   );
 
   const retryRestore = useCallback(() => {

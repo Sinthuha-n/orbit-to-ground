@@ -14,10 +14,10 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
-import { useAuthSession } from '@/hooks/use-auth-session';
-import { useFavourites } from '@/hooks/use-favourites';
+import { useAuthSession } from '@/features/auth/hooks/use-auth-session';
+import { useFavourites } from '@/features/favourites/hooks/use-favourites';
 import { useTheme } from '@/hooks/use-theme';
-import { FavouriteItem, hasJournalEntry } from '@/types/favourites';
+import { FavouriteItem, hasJournalEntry } from '@/features/favourites/types/favourites';
 
 interface FavouriteCardProps {
   item: FavouriteItem;
@@ -281,21 +281,21 @@ export default function FavouritesScreen() {
               type="small"
               themeColor="textSecondary"
               style={styles.stateDescription}>
-              Tap the heart icon on any Earth observation card in Explore to save it
+              Tap the heart icon on any Earth observation card on Home to save it
               here for quick access.
             </ThemedText>
             <Pressable
-              onPress={() => router.navigate('/explore')}
+              onPress={() => router.navigate('/')}
               style={({ pressed }) => [
                 styles.actionButton,
                 { backgroundColor: theme.text },
                 pressed && styles.buttonPressed,
               ]}
               accessibilityRole="button"
-              accessibilityLabel="Browse Explore screen">
+              accessibilityLabel="Browse Home observations">
               <Feather name="compass" size={16} color={theme.background} />
               <ThemedText style={[styles.actionButtonText, { color: theme.background }]}>
-                Browse Explore
+                Browse Home
               </ThemedText>
             </Pressable>
           </ThemedView>

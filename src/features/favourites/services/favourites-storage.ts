@@ -1,6 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-import { FavouriteItem } from '@/types/favourites';
+import { FavouriteItem } from '@/features/favourites/types/favourites';
 
 const STORAGE_KEY_PREFIX = 'orbit_favourites_user_';
 

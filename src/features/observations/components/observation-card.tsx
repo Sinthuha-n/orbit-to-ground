@@ -4,14 +4,14 @@ import { router } from 'expo-router';
 import React, { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { FavouriteButton } from '@/components/favourite-button';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { Spacing } from '@/constants/theme';
-import { useFavourites } from '@/hooks/use-favourites';
+import { FavouriteButton } from '@/features/favourites/components/favourite-button';
+import { useFavourites } from '@/features/favourites/hooks/use-favourites';
+import { hasJournalEntry } from '@/features/favourites/types/favourites';
+import { NasaEarthObservation } from '@/features/observations/types/nasa';
 import { useTheme } from '@/hooks/use-theme';
-import { hasJournalEntry } from '@/types/favourites';
-import { NasaEarthObservation } from '@/types/nasa';
 
 interface ObservationCardProps {
   item: NasaEarthObservation;
