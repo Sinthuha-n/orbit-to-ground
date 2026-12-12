@@ -11,7 +11,14 @@
 ## 📱 Application Screenshots
 
 ### 1. Authentication
+
+**Login Screen**
+
 ![Login Screen](screenshots/01-login.jpeg)
+
+**Registration Screen**
+
+![Registration Screen](screenshots/08-registration.jpeg)
 
 ### 2. NASA Earth Observation
 ![Home Screen](screenshots/02-Home.jpeg)
