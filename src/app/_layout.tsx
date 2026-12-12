@@ -40,8 +40,8 @@ function RootNavigationContent() {
       // Unauthenticated users are redirected to Login (guards (tabs), details, etc.)
       router.replace('/(auth)/login');
     } else if (isAuthenticated && inAuthGroup) {
-      // Authenticated users in auth group are redirected to Explore
-      router.replace('/(tabs)/explore');
+      // Authenticated users in auth group are redirected to Home
+      router.replace('/(tabs)');
     }
   }, [isAuthenticated, isRestoringSession, sessionRestoreError, segments]);
 

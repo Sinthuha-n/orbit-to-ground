@@ -281,21 +281,21 @@ export default function FavouritesScreen() {
               type="small"
               themeColor="textSecondary"
               style={styles.stateDescription}>
-              Tap the heart icon on any Earth observation card in Explore to save it
+              Tap the heart icon on any Earth observation card on Home to save it
               here for quick access.
             </ThemedText>
             <Pressable
-              onPress={() => router.navigate('/explore')}
+              onPress={() => router.navigate('/')}
               style={({ pressed }) => [
                 styles.actionButton,
                 { backgroundColor: theme.text },
                 pressed && styles.buttonPressed,
               ]}
               accessibilityRole="button"
-              accessibilityLabel="Browse Explore screen">
+              accessibilityLabel="Browse Home observations">
               <Feather name="compass" size={16} color={theme.background} />
               <ThemedText style={[styles.actionButtonText, { color: theme.background }]}>
-                Browse Explore
+                Browse Home
               </ThemedText>
             </Pressable>
           </ThemedView>

@@ -94,8 +94,8 @@ export default function LoginScreen() {
         })
       );
 
-      // Navigate to authenticated Explore screen
-      router.replace('/(tabs)/explore');
+      // Navigate to authenticated Home screen
+      router.replace('/(tabs)');
     } catch (err: any) {
       let errorMessage = 'Network error: could not connect to auth service.';
       if (err?.data?.message) {
