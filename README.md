@@ -8,6 +8,27 @@
 
 ---
 
+## 📱 Application Screenshots
+
+### 1. Authentication
+![Login Screen](screenshots/01-login.jpeg)
+
+### 2. NASA Earth Observation
+![Home Screen](screenshots/02-Home.jpeg)
+
+![Observation Details](screenshots/03-details.jpeg)
+
+### 3. Favourites
+![Favourites Screen](screenshots/04-favourites.jpeg)
+
+### 4. Personal Notes & Photos
+![Ground Journal](screenshots/05-ground-journal.jpeg)
+
+![Camera and Gallery](screenshots/06-camera-gallery.jpeg)
+
+### 5. Permission Handling
+![Permission Denied](screenshots/07-permission-denied.jpeg)
+
 ## 1. Project Overview
 
 **Orbit to Ground** is a cross-platform mobile application built with **React Native**, **Expo (SDK 58)**, and **TypeScript** that pairs orbital Earth photography from NASA with ground-level personal field observations.
