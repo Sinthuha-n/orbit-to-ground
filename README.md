@@ -237,20 +237,24 @@ npm audit --omit=dev          # Production dependency security audit
 
 ---
 
-## 12. Screenshots
 
-> **Status: Pending Capture** — Device/emulator screenshot capture is pending. See [`screenshots/README.md`](./screenshots/README.md) for the required filenames (`01-login.png` through `08-permission-denied.png`) and capture instructions.
+## 12. Screenshot Evidence
 
-| Screen | Expected File | Status |
+The following eight screenshots are included in the `screenshots/` directory and displayed in the Application Screenshots section above.
+
+| Screen | Screenshot | Status |
 |---|---|---|
-| Login | `screenshots/01-login.png` | Pending device capture |
-| Registration | `screenshots/02-registration.png` | Pending device capture |
-| Home (NASA Feed) | `screenshots/03-home.png` | Pending device capture |
-| Details (From Orbit) | `screenshots/04-details.png` | Pending device capture |
-| Favourites | `screenshots/05-favourites.png` | Pending device capture |
-| Ground Journal | `screenshots/06-ground-journal.png` | Pending device capture |
-| Camera / Gallery | `screenshots/07-camera-gallery.png` | Pending device capture |
-| Permission Denied | `screenshots/08-permission-denied.png` | Pending device capture |
+| Login | `01-login.jpeg` | Captured |
+| Registration | `08-registration.jpeg` | Captured |
+| Home | `02-Home.jpeg` | Captured |
+| Observation Details | `03-details.jpeg` | Captured |
+| Favourites | `04-favourites.jpeg` | Captured |
+| Ground Journal | `05-ground-journal.jpeg` | Captured |
+| Camera & Gallery | `06-camera-gallery.jpeg` | Captured |
+| Permission Handling | `07-permission-denied.jpeg` | Captured |
+
+All screenshot paths are relative to the repository root.
+
 
 ---
 
