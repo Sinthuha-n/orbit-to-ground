@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect } from 'react';
 import { Alert } from 'react-native';
 
 import {
@@ -6,7 +6,7 @@ import {
   saveUserFavourites,
 } from '@/services/favourites-storage';
 import { deleteNasaPhotoDirectory } from '@/services/photo-storage';
-import { useAppDispatch, useAppSelector } from '@/store';
+import { store, useAppDispatch, useAppSelector } from '@/store';
 import {
   clearFavouritesView,
   removeFavouriteItem,
@@ -30,8 +30,6 @@ export function useFavourites() {
   const favouritesState = useAppSelector((state) => state.favourites);
 
   const userId = user?.id ?? null;
-  const activeUserIdRef = useRef<number | string | null>(userId);
-  activeUserIdRef.current = userId;
 
   const restoreForUser = useCallback(
     async (targetUserId: number | string) => {
@@ -39,11 +37,13 @@ export function useFavourites() {
       try {
         const storedItems = await loadUserFavourites(targetUserId);
         // Guard against race conditions if user switched during async read
-        if (String(activeUserIdRef.current) === String(targetUserId)) {
+        const currentUserId = store.getState().auth.user?.id ?? null;
+        if (currentUserId !== null && String(currentUserId) === String(targetUserId)) {
           dispatch(setFavourites({ userId: targetUserId, items: storedItems }));
         }
       } catch (err: any) {
-        if (String(activeUserIdRef.current) === String(targetUserId)) {
+        const currentUserId = store.getState().auth.user?.id ?? null;
+        if (currentUserId !== null && String(currentUserId) === String(targetUserId)) {
           dispatch(
             setRestoreError({
               userId: targetUserId,
@@ -204,7 +204,8 @@ export function useFavourites() {
       }
 
       // Prevent in-flight edit from committing if user switched accounts
-      if (String(activeUserIdRef.current) !== String(userId)) {
+      const currentUserId = store.getState().auth.user?.id ?? null;
+      if (currentUserId === null || String(currentUserId) !== String(userId)) {
         throw new Error('User account changed during editing. Save aborted.');
       }
 
