@@ -1,13 +1,13 @@
 import * as SecureStore from 'expo-secure-store';
 
-import { clearAuthTokens, getAuthTokens, saveAuthTokens } from '@/services/secure-storage';
+import { clearAuthTokens, getAuthTokens, saveAuthTokens } from '@/features/auth/services/secure-storage';
 import authReducer, {
   clearSession,
   setAuthenticatedUser,
   setRestoringSession,
   setSessionRestoreError,
-} from '@/store/slices/auth-slice';
-import { User, validateLoginForm, validateRegisterForm } from '@/types/auth';
+} from '@/features/auth/store/auth-slice';
+import { User, validateLoginForm, validateRegisterForm } from '@/features/auth/types/auth';
 
 jest.mock('expo-secure-store', () => ({
   setItemAsync: jest.fn().mockResolvedValue(undefined),

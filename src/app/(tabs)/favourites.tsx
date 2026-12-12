@@ -14,10 +14,10 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
-import { useAuthSession } from '@/hooks/use-auth-session';
-import { useFavourites } from '@/hooks/use-favourites';
+import { useAuthSession } from '@/features/auth/hooks/use-auth-session';
+import { useFavourites } from '@/features/favourites/hooks/use-favourites';
 import { useTheme } from '@/hooks/use-theme';
-import { FavouriteItem, hasJournalEntry } from '@/types/favourites';
+import { FavouriteItem, hasJournalEntry } from '@/features/favourites/types/favourites';
 
 interface FavouriteCardProps {
   item: FavouriteItem;

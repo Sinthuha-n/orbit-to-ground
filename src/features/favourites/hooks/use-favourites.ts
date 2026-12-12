@@ -4,9 +4,7 @@ import { Alert } from 'react-native';
 import {
   loadUserFavourites,
   saveUserFavourites,
-} from '@/services/favourites-storage';
-import { deleteNasaPhotoDirectory } from '@/services/photo-storage';
-import { store, useAppDispatch, useAppSelector } from '@/store';
+} from '@/features/favourites/services/favourites-storage';
 import {
   clearFavouritesView,
   removeFavouriteItem,
@@ -16,13 +14,15 @@ import {
   setRestoring,
   toggleFavouriteItem,
   updateJournalEntry,
-} from '@/store/slices/favourites-slice';
+} from '@/features/favourites/store/favourites-slice';
 import {
   FavouriteItem,
   hasJournalEntry,
   JournalEntry,
   ToggleFavouritePayload,
-} from '@/types/favourites';
+} from '@/features/favourites/types/favourites';
+import { deleteNasaPhotoDirectory } from '@/features/journal/services/photo-storage';
+import { store, useAppDispatch, useAppSelector } from '@/store';
 
 export function useFavourites() {
   const dispatch = useAppDispatch();

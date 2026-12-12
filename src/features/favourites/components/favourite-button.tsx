@@ -9,9 +9,9 @@ import {
 } from 'react-native';
 
 import { Spacing } from '@/constants/theme';
-import { useFavourites } from '@/hooks/use-favourites';
+import { useFavourites } from '@/features/favourites/hooks/use-favourites';
+import { ToggleFavouritePayload } from '@/features/favourites/types/favourites';
 import { useTheme } from '@/hooks/use-theme';
-import { ToggleFavouritePayload } from '@/types/favourites';
 
 interface FavouriteButtonProps {
   item: ToggleFavouritePayload;

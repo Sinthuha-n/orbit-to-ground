@@ -4,7 +4,7 @@ import {
   FavouriteItem,
   JournalEntry,
   ToggleFavouritePayload,
-} from '@/types/favourites';
+} from '@/features/favourites/types/favourites';
 
 export interface FavouritesState {
   activeUserId: number | string | null;

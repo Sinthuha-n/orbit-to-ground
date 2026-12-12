@@ -15,7 +15,7 @@ import { AnimatedSplashOverlay } from '@/components/animated-icon';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { Spacing } from '@/constants/theme';
-import { useAuthSession } from '@/hooks/use-auth-session';
+import { useAuthSession } from '@/features/auth/hooks/use-auth-session';
 import { useTheme } from '@/hooks/use-theme';
 import { store } from '@/store';
 

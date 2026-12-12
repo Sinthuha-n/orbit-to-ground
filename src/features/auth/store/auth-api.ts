@@ -6,7 +6,7 @@ import {
   RegisterRequest,
   RegisterResponse,
   User,
-} from '@/types/auth';
+} from '@/features/auth/types/auth';
 
 export const authApi = createApi({
   reducerPath: 'authApi',

@@ -1,14 +1,14 @@
 import { useCallback, useEffect } from 'react';
 
-import { clearAuthTokens, getAuthTokens, saveAuthTokens } from '@/services/secure-storage';
-import { useLazyGetCurrentUserQuery, useRefreshSessionMutation } from '@/store/api/auth-api';
-import { useAppDispatch, useAppSelector } from '@/store';
+import { clearAuthTokens, getAuthTokens, saveAuthTokens } from '@/features/auth/services/secure-storage';
+import { useLazyGetCurrentUserQuery, useRefreshSessionMutation } from '@/features/auth/store/auth-api';
 import {
   clearSession,
   setAuthenticatedUser,
   setRestoringSession,
   setSessionRestoreError,
-} from '@/store/slices/auth-slice';
+} from '@/features/auth/store/auth-slice';
+import { useAppDispatch, useAppSelector } from '@/store';
 
 export function useAuthSession() {
   const dispatch = useAppDispatch();

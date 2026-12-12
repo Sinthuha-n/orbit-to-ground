@@ -15,13 +15,13 @@ import {
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { Spacing } from '@/constants/theme';
-import { useAuthSession } from '@/hooks/use-auth-session';
-import { useFavourites } from '@/hooks/use-favourites';
-import { useTheme } from '@/hooks/use-theme';
+import { useAuthSession } from '@/features/auth/hooks/use-auth-session';
+import { useFavourites } from '@/features/favourites/hooks/use-favourites';
 import {
   deleteGroundPhoto,
   saveGroundPhoto,
-} from '@/services/photo-storage';
+} from '@/features/journal/services/photo-storage';
+import { useTheme } from '@/hooks/use-theme';
 
 interface GroundJournalEditorProps {
   nasaId: string;

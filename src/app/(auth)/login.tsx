@@ -17,11 +17,11 @@ import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
-import { saveAuthTokens } from '@/services/secure-storage';
-import { useLoginMutation } from '@/store/api/auth-api';
+import { saveAuthTokens } from '@/features/auth/services/secure-storage';
+import { useLoginMutation } from '@/features/auth/store/auth-api';
+import { setAuthenticatedUser } from '@/features/auth/store/auth-slice';
+import { LoginFormErrors, LoginFormValues, validateLoginForm } from '@/features/auth/types/auth';
 import { useAppDispatch } from '@/store';
-import { setAuthenticatedUser } from '@/store/slices/auth-slice';
-import { LoginFormErrors, LoginFormValues, validateLoginForm } from '@/types/auth';
 
 const DEMO_USER = 'emilys';
 const DEMO_PASS = 'emilyspass';

@@ -13,14 +13,14 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { ObservationCard } from '@/components/observation-card';
+import { ObservationCard } from '@/features/observations/components/observation-card';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
-import { useAuthSession } from '@/hooks/use-auth-session';
+import { useAuthSession } from '@/features/auth/hooks/use-auth-session';
 import { useTheme } from '@/hooks/use-theme';
-import { useGetEarthImageryQuery } from '@/store/api/nasa-api';
-import { NasaEarthObservation } from '@/types/nasa';
+import { useGetEarthImageryQuery } from '@/features/observations/services/nasa-api';
+import { NasaEarthObservation } from '@/features/observations/types/nasa';
 
 const TOPIC_PRESETS = [
   'river delta',

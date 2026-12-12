@@ -1,14 +1,14 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as FileSystem from 'expo-file-system/legacy';
 
-import { loadUserFavourites } from '@/services/favourites-storage';
-import { saveGroundPhoto } from '@/services/photo-storage';
+import { loadUserFavourites } from '@/features/favourites/services/favourites-storage';
 import favouritesReducer, {
   setActiveUser,
   toggleFavouriteItem,
   updateJournalEntry,
-} from '@/store/slices/favourites-slice';
-import { hasJournalEntry } from '@/types/favourites';
+} from '@/features/favourites/store/favourites-slice';
+import { hasJournalEntry } from '@/features/favourites/types/favourites';
+import { saveGroundPhoto } from '@/features/journal/services/photo-storage';
 
 jest.mock('@react-native-async-storage/async-storage', () => ({
   getItem: jest.fn(),

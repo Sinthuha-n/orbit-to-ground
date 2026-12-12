@@ -14,14 +14,14 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { FavouriteButton } from '@/components/favourite-button';
-import { GroundJournalEditor } from '@/components/ground-journal-editor';
+import { FavouriteButton } from '@/features/favourites/components/favourite-button';
+import { GroundJournalEditor } from '@/features/journal/components/ground-journal-editor';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { MaxContentWidth, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
-import { useGetImageDetailsQuery } from '@/store/api/nasa-api';
-import { isValidNasaId, NasaImageDetail } from '@/types/nasa';
+import { useGetImageDetailsQuery } from '@/features/observations/services/nasa-api';
+import { isValidNasaId, NasaImageDetail } from '@/features/observations/types/nasa';
 
 function formatDate(dateStr?: string | null): string | null {
   if (!dateStr) return null;

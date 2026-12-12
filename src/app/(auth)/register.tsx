@@ -17,8 +17,8 @@ import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
-import { useRegisterMutation } from '@/store/api/auth-api';
-import { RegisterFormErrors, RegisterFormValues, validateRegisterForm } from '@/types/auth';
+import { useRegisterMutation } from '@/features/auth/store/auth-api';
+import { RegisterFormErrors, RegisterFormValues, validateRegisterForm } from '@/features/auth/types/auth';
 
 export default function RegisterScreen() {
   const insets = useSafeAreaInsets();

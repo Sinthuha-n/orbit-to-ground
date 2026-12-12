@@ -3,7 +3,7 @@ import {
   mapNasaCollectionToObservations,
   mapNasaItemToDetail,
   NasaRawItem,
-} from '@/types/nasa';
+} from '@/features/observations/types/nasa';
 
 describe('NASA ID validation', () => {
   it('accepts valid NASA IDs and rejects empty or malformed values', () => {

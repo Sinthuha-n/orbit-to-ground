@@ -4,15 +4,15 @@ import {
   getFavouritesStorageKey,
   loadUserFavourites,
   saveUserFavourites,
-} from '@/services/favourites-storage';
+} from '@/features/favourites/services/favourites-storage';
 import favouritesReducer, {
   clearFavouritesView,
   removeFavouriteItem,
   setActiveUser,
   setFavourites,
   toggleFavouriteItem,
-} from '@/store/slices/favourites-slice';
-import { ToggleFavouritePayload } from '@/types/favourites';
+} from '@/features/favourites/store/favourites-slice';
+import { ToggleFavouritePayload } from '@/features/favourites/types/favourites';
 
 jest.mock('@react-native-async-storage/async-storage', () => ({
   getItem: jest.fn(),
