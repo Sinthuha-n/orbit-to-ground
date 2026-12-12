@@ -14,7 +14,7 @@ import {
 
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { Spacing } from '@/constants/theme';
+import { MinTouchTarget, Spacing } from '@/constants/theme';
 import { useAuthSession } from '@/features/auth/hooks/use-auth-session';
 import { useFavourites } from '@/features/favourites/hooks/use-favourites';
 import {
@@ -648,7 +648,7 @@ const styles = StyleSheet.create({
     paddingVertical: Spacing.one,
     paddingHorizontal: Spacing.three,
     borderRadius: Spacing.two,
-    minHeight: 36,
+    minHeight: MinTouchTarget,
   },
   photoActionText: {
     fontSize: 12,
@@ -702,7 +702,7 @@ const styles = StyleSheet.create({
     paddingVertical: Spacing.two,
     paddingHorizontal: Spacing.three,
     borderRadius: Spacing.four,
-    minHeight: 40,
+    minHeight: MinTouchTarget,
   },
   secondaryButtonText: {
     fontSize: 13,
@@ -771,7 +771,7 @@ const styles = StyleSheet.create({
     paddingVertical: Spacing.two,
     paddingHorizontal: Spacing.four,
     borderRadius: Spacing.four,
-    minHeight: 38,
+    minHeight: MinTouchTarget,
     minWidth: 100,
   },
   saveNoteText: {
@@ -811,6 +811,7 @@ const styles = StyleSheet.create({
     paddingVertical: Spacing.one,
     paddingHorizontal: Spacing.two,
     borderRadius: Spacing.two,
+    minHeight: MinTouchTarget,
   },
   noteEditText: {
     fontSize: 12,

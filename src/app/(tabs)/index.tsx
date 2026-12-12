@@ -16,7 +16,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ObservationCard } from '@/features/observations/components/observation-card';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+import { BottomTabInset, MaxContentWidth, MinTouchTarget, Spacing } from '@/constants/theme';
 import { useAuthSession } from '@/features/auth/hooks/use-auth-session';
 import { useTheme } from '@/hooks/use-theme';
 import { useGetEarthImageryQuery } from '@/features/observations/services/nasa-api';
@@ -378,10 +378,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: Spacing.half,
     backgroundColor: 'rgba(229, 72, 77, 0.1)',
-    paddingHorizontal: Spacing.two + Spacing.half,
+    paddingHorizontal: Spacing.three,
     paddingVertical: Spacing.one,
     borderRadius: Spacing.five,
-    minHeight: 36,
+    minHeight: MinTouchTarget,
   },
   logoutText: {
     color: '#E5484D',
@@ -413,7 +413,10 @@ const styles = StyleSheet.create({
     paddingVertical: Spacing.two,
   },
   clearSearchButton: {
-    padding: Spacing.one,
+    minWidth: MinTouchTarget,
+    minHeight: MinTouchTarget,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   topicsRow: {
     gap: Spacing.two,
@@ -423,7 +426,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.three,
     paddingVertical: Spacing.one + Spacing.half,
     borderRadius: Spacing.five,
-    minHeight: 34,
+    minHeight: MinTouchTarget,
     justifyContent: 'center',
   },
   topicChipText: {
