@@ -261,4 +261,4 @@ All screenshot paths are relative to the repository root.
 ## 13. Demo Video
 
 - **Status:** Pending recording (see [`DEMO_GUIDE.md`](./DEMO_GUIDE.md) for the < 3-minute voice narration script and shot list).
-- **Demo Video Link:** *Pending upload — add YouTube / Google Drive link before submission.*
+**Watch the Demo:** [Orbit to Ground Demo](https://drive.google.com/file/d/1gWwoKtaDeLtmAThET6MycFxvE36pr6gb/view?usp=drivesdk)
