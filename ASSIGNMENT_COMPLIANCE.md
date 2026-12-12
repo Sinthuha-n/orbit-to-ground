@@ -57,3 +57,33 @@
 2. **Capture Screenshots** (`screenshots/01-login.png` through `08-permission-denied.png`) and update the screenshot status table in `README.md`.
 3. **Record & Upload Demo Video** (< 3 minutes) following `DEMO_GUIDE.md`, and add the video link to `README.md`.
 4. **Merge `fix/assignment-compliance` into `main`**, push to GitHub, and verify the public repository URL (`https://github.com/Sinthuha-n/orbit-to-ground`).
+
+
+## 5. Final Submission Tasks
+
+1. **Physical Device Testing:** Completed by the student. Authentication, navigation, persistence, account isolation, journal functionality, permissions and responsive UI were manually tested.
+
+2. **Screenshot Evidence:** Eight actual JPEG screenshots captured and included in the `screenshots/` directory. Registration and saved journal evidence should be visually checked before submission.
+
+3. **Demo Video:** Record and upload a narrated video of no more than 3 minutes using DEMO_GUIDE.md. Add the accessible link to README.md.
+
+4. **GitHub Finalisation:** Push all final documentation and evidence to fix/assignment-compliance, merge the branch into main, and verify the public repository.
+
+5. **Submission:** Submit the GitHub repository URL and accessible demo video URL through the module portal.
+
+
+## Manual Device Testing
+
+All manual device tests have been completed successfully.
+
+Verified:
+- Authentication and logout
+- Navigation and NASA observation details
+- Favourites persistence after restart
+- Account switching and data isolation
+- Personal note creation, editing and removal
+- Camera and gallery functionality
+- Photo persistence
+- Permission denial handling
+- Responsive UI and touch interactions
+- Favourite animation
