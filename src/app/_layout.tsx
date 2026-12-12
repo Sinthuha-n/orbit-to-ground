@@ -1,6 +1,5 @@
 import Feather from '@expo/vector-icons/Feather';
-import { DarkTheme, DefaultTheme, ThemeProvider, router, useSegments } from 'expo-router';
-import { Stack } from 'expo-router';
+import { DarkTheme, DefaultTheme, Stack, ThemeProvider, router, useSegments } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import React, { useEffect } from 'react';
 import {

@@ -2,7 +2,7 @@ import Feather from '@expo/vector-icons/Feather';
 import { Image } from 'expo-image';
 import * as ImagePicker from 'expo-image-picker';
 import * as Linking from 'expo-linking';
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
@@ -57,11 +57,21 @@ export function GroundJournalEditor({
   const [saveError, setSaveError] = useState<string | null>(null);
   const [photoError, setPhotoError] = useState(false);
 
-  // Sync state when external favourite changes (e.g. after restore or account switch)
-  useEffect(() => {
+  // Sync state when external favourite, observation, or account changes
+  const syncKey = `${user?.id ?? 'anon'}:${nasaId}`;
+  const [prevSyncKey, setPrevSyncKey] = useState(syncKey);
+  const [prevJournal, setPrevJournal] = useState(currentJournal);
+
+  if (syncKey !== prevSyncKey || currentJournal !== prevJournal) {
+    setPrevSyncKey(syncKey);
+    setPrevJournal(currentJournal);
     setNoteText(currentJournal?.note || '');
     setPhotoError(false);
-  }, [currentJournal]);
+    if (syncKey !== prevSyncKey) {
+      setIsEditingNote(false);
+      setSaveError(null);
+    }
+  }
 
   const currentPhotoUri = currentJournal?.photoUri || null;
   const hasSavedNote = Boolean(currentJournal?.note && currentJournal.note.trim().length > 0);
@@ -186,8 +196,10 @@ export function GroundJournalEditor({
       await saveJournalEntry(nasaId, noteText, null);
       // Clean up file on disk
       await deleteGroundPhoto(oldUri);
-    } catch (err: any) {
-      setSaveError('Failed to remove photo reference.');
+    } catch (err: unknown) {
+      setSaveError(
+        err instanceof Error ? err.message : 'Failed to remove photo reference.'
+      );
     } finally {
       setIsProcessingPhoto(false);
     }
@@ -215,8 +227,10 @@ export function GroundJournalEditor({
       await saveJournalEntry(nasaId, '', currentPhotoUri);
       setNoteText('');
       setIsEditingNote(false);
-    } catch (err: any) {
-      setSaveError('Failed to clear note.');
+    } catch (err: unknown) {
+      setSaveError(
+        err instanceof Error ? err.message : 'Failed to clear note.'
+      );
     } finally {
       setIsSaving(false);
     }
