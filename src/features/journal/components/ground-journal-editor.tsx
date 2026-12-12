@@ -319,16 +319,25 @@ export function GroundJournalEditor({
               Processing persistent ground photo...
             </ThemedText>
           </View>
-        ) : currentPhotoUri && !photoError ? (
+        ) : currentPhotoUri ? (
           <View style={styles.photoContainer}>
-            <Image
-              source={{ uri: currentPhotoUri }}
-              style={styles.groundImage}
-              contentFit="cover"
-              transition={200}
-              onError={() => setPhotoError(true)}
-              accessibilityLabel="Ground comparison photo taken by user"
-            />
+            {photoError ? (
+              <View style={[styles.photoLoadingBox, { backgroundColor: theme.backgroundSelected }]}>
+                <Feather name="alert-triangle" size={28} color="#E5484D" />
+                <ThemedText type="small" themeColor="textSecondary">
+                  Ground photo could not be loaded from storage.
+                </ThemedText>
+              </View>
+            ) : (
+              <Image
+                source={{ uri: currentPhotoUri }}
+                style={styles.groundImage}
+                contentFit="cover"
+                transition={200}
+                onError={() => setPhotoError(true)}
+                accessibilityLabel="Ground comparison photo taken by user"
+              />
+            )}
             <View style={styles.photoActionRow}>
               <Pressable
                 onPress={handleTakePhoto}
